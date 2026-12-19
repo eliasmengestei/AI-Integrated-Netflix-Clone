@@ -17,7 +17,9 @@ export default defineConfig(({ mode }) => {
             const endpoint = requestUrl.searchParams.get('endpoint')
 
             try {
-              const result = await requestTmdb(endpoint, env.TMDB_API_KEY)
+              const result = await requestTmdb(endpoint, env.TMDB_API_KEY, {
+                query: requestUrl.searchParams.get('query'),
+              })
               response.statusCode = result.status
               response.setHeader('Content-Type', 'application/json')
               response.end(JSON.stringify(result.data))

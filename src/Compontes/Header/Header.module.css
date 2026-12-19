@@ -64,6 +64,11 @@ transition: background-color 0.4s ease;
     color: #b3b3b0;
 }
 
+.navlink[aria-current="page"]{
+    color: #fff;
+    font-weight: 700;
+}
+
 /* right side section */
 
 .righSection{
@@ -134,6 +139,29 @@ color: #b3b3b0;
 
 .iconButton:hover{
     color:white;
+}
+
+.notificationContainer{
+    position: relative;
+}
+
+.notificationMenu{
+    position: absolute;
+    top: calc(100% + 14px);
+    right: 0;
+    width: 245px;
+    padding: 16px;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.94);
+    border: 1px solid #404040;
+    border-radius: 4px;
+    display: grid;
+    gap: 7px;
+    font-size: 13px;
+}
+
+.notificationMenu span{
+    color: #b3b3b3;
 }
 
 .noificationBadge{

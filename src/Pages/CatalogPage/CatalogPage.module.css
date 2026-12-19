@@ -1,0 +1,16 @@
+.page {
+  min-height: 75vh;
+  padding: 120px 2% 50px;
+  color: #fff;
+  background: linear-gradient(#181818, #0b0b0b);
+}
+
+.page h1 {
+  margin: 0 0 36px 48px;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.message {
+  margin: 30px 48px;
+  color: #b3b3b3;
+}

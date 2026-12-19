@@ -7,5 +7,6 @@ const requests = {
   fetchHorrorMovies: "tmdb?endpoint=horror",
   fetchRomanceMovies: "tmdb?endpoint=romance",
   fetchDocumentaries: "tmdb?endpoint=documentaries",
+  search: (query) => `tmdb?endpoint=search&query=${encodeURIComponent(query)}`,
 };
 export default requests;

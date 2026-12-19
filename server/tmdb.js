@@ -7,9 +7,10 @@ const endpoints = {
   horror: "/discover/movie?with_genres=27",
   romance: "/discover/movie?with_genres=10749",
   documentaries: "/discover/movie?with_genres=99",
+  search: "/search/multi?include_adult=false&language=en-US",
 };
 
-export async function requestTmdb(endpoint, apiKey) {
+export async function requestTmdb(endpoint, apiKey, parameters = {}) {
   if (!apiKey) {
     const error = new Error("TMDB_API_KEY is not configured");
     error.status = 500;
@@ -23,8 +24,19 @@ export async function requestTmdb(endpoint, apiKey) {
     throw error;
   }
 
-  const separator = tmdbPath.includes("?") ? "&" : "?";
-  const tmdbUrl = `https://api.themoviedb.org/3${tmdbPath}${separator}api_key=${encodeURIComponent(apiKey)}`;
+  const tmdbUrl = new URL(`https://api.themoviedb.org/3${tmdbPath}`);
+  tmdbUrl.searchParams.set("api_key", apiKey);
+
+  if (endpoint === "search") {
+    const query = String(parameters.query || "").trim();
+    if (!query) {
+      const error = new Error("A search query is required");
+      error.status = 400;
+      throw error;
+    }
+    tmdbUrl.searchParams.set("query", query);
+  }
+
   const tmdbResponse = await fetch(tmdbUrl);
   const data = await tmdbResponse.json();
 

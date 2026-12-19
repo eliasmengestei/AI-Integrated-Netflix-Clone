@@ -4,11 +4,13 @@ import styles from "./Banner.module.css";
 import { useEffect, useState } from "react";
 import { movieInstance } from "../../utility/Movieinstance";
 import requests from "../../utility/requsturl";
+import { addToMyList, isInMyList } from "../../utility/myList";
 
 const BANNER_BASE = "https://image.tmdb.org/t/p/original/";
 
 function Banner() {
   const [bannerImage, setBannerImage] = useState({});
+  const [isSaved, setIsSaved] = useState(false);
 
   useEffect(() => {
     async function fetchBannerImage() {
@@ -19,7 +21,10 @@ function Banner() {
         );
 
         if (banners.length > 0) {
-          setBannerImage(banners[Math.floor(Math.random() * banners.length)]);
+          const selectedBanner =
+            banners[Math.floor(Math.random() * banners.length)];
+          setBannerImage(selectedBanner);
+          setIsSaved(isInMyList(selectedBanner.id));
         }
       } catch (error) {
         console.error("Failed to fetch the banner:", error);
@@ -28,6 +33,10 @@ function Banner() {
 
     fetchBannerImage();
   }, []);
+
+  const titleUrl = bannerImage.id
+    ? `https://www.themoviedb.org/tv/${bannerImage.id}`
+    : "https://www.themoviedb.org/";
 
   return (
     <div
@@ -50,14 +59,25 @@ function Banner() {
             "Shondaland's Emmy-winning series brings Julia Quinn's novels to life as eight siblings seek their perfect match amid London scandals and soirées."}
         </p>
         <div className={styles.buttoncontainer}>
-          <button className={styles.button}>
+          <a
+            className={styles.button}
+            href={titleUrl}
+            target="_blank"
+            rel="noreferrer">
             <Play size={24} fill="currentColor" />
             Play
-          </button>
+          </a>
 
-          <button className={styles.button}>
+          <button
+            className={styles.button}
+            onClick={() => {
+              if (bannerImage.id) {
+                addToMyList(bannerImage);
+                setIsSaved(true);
+              }
+            }}>
             <Info size={24} />
-            My List
+            {isSaved ? "Added" : "My List"}
           </button>
         </div>
       </div>

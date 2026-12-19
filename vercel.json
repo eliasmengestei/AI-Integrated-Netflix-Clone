@@ -1,0 +1,10 @@
+{
+  "rewrites": [
+    { "source": "/tv-shows", "destination": "/index.html" },
+    { "source": "/movies", "destination": "/index.html" },
+    { "source": "/new-and-popular", "destination": "/index.html" },
+    { "source": "/browse-by-language", "destination": "/index.html" },
+    { "source": "/my-list", "destination": "/index.html" },
+    { "source": "/search", "destination": "/index.html" }
+  ]
+}

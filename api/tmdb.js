@@ -10,6 +10,7 @@ export default async function handler(request, response) {
     const result = await requestTmdb(
       request.query.endpoint,
       process.env.TMDB_API_KEY,
+      { query: request.query.query },
     );
 
     response.setHeader(
