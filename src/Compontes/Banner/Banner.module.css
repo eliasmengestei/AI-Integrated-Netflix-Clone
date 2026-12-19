@@ -1,0 +1,97 @@
+
+
+.banner {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    box-sizing: border-box;
+    min-height: 100vh;
+    color: white;
+    background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.18) 52%, transparent 75%),
+        linear-gradient(to top, #111 0%, transparent 32%),
+        url("../../assets/image/banner.jpeg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    width: 100%;
+}
+
+.contents {
+    position: relative;
+    z-index: 1;
+    width: min(650px, 92%);
+    padding: 0 4vw 12vh;
+}
+
+.logoimg {
+    display: block;
+    width: clamp(95px, 10vw, 145px);
+    height: auto;
+    margin-bottom: 0.55rem;
+}
+
+.title {
+    margin: 0 0 0.35rem;
+    font-size: clamp(2.1rem, 4.5vw, 3.5rem);
+    line-height: 1;
+    font-weight: 800;
+}
+
+.description {
+    max-width: 620px;
+    margin: 0 0 1.25rem;
+    font-size: clamp(0.9rem, 1.35vw, 1.15rem);
+    line-height: 1.35;
+    font-weight: 500;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.buttoncontainer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-width: 130px;
+    padding: 0.65rem 1.5rem;
+    color: #111;
+    background-color: white;
+    border: 0;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.button:hover {
+    color: white;
+    background-color: rgba(51, 51, 51, 0.75);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+@media (max-width: 768px) {
+    .banner {
+        min-height: 620px;
+        background-position: 58% center;
+    }
+
+    .contents {
+        padding: 0 4vw 10vh;
+    }
+
+    .description {
+        max-width: 92%;
+    }
+
+    .button {
+        min-width: 115px;
+        padding: 0.55rem 1.1rem;
+        font-size: 0.9rem;
+    }
+}
